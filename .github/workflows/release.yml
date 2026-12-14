@@ -7,7 +7,7 @@ name: Release
 on:
   push:
     branches:
-      - main
+      - master
 
 env:
   RUSTFLAGS: "-Dwarnings"
@@ -20,6 +20,7 @@ jobs:
   tag:
     runs-on: ubuntu-latest
     outputs:
+      version: ${{ steps.tag.outputs.version }}
       tagcreated: ${{ steps.tag.outputs.tag-created }}
       tagname: ${{ steps.tag.outputs.tag-name }}
       tagexists: ${{ steps.tag.outputs.tag-exists }}
@@ -40,16 +41,21 @@ jobs:
 
       - name: Check tag creation
         env:
-          TAGCREATED: ${{ steps.tag.outputs.tagcreated }}
-          TAGNAME: ${{ steps.tag.outputs.tagname }}
-          TAGEXISTS: ${{ steps.tag.outputs.tagexists }}
+          TAGCREATED: ${{ steps.tag.outputs.tag-created }}
+          TAGNAME: ${{ steps.tag.outputs.tag-name }}
+          TAGEXISTS: ${{ steps.tag.outputs.tag-exists }}
         run: |
           echo "Tag: $TAGNAME"
           echo "Created: $TAGCREATED"
           echo "Exists: $TAGEXISTS"
 
+          if [[ "$TAGEXISTS" == "true" ]]; then
+            echo "Tag $TAGNAME exists already. Bump the version in Cargo.toml."
+            exit 1
+          fi
+
           if [[ "$TAGCREATED" != "true" ]]; then
-            echo "Tag could not be created. Does it exist already?"
+            echo "Tag could not be created."
             exit 1
           fi
 
