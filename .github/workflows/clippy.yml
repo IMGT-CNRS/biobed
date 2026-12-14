@@ -4,7 +4,7 @@ name: Clippy check
 on:
   push:
     branches-ignore:
-      - master
+      - main
   pull_request:
 
 # Make sure CI fails on all warnings, including Clippy lints

@@ -7,7 +7,7 @@ name: Release
 on:
   push:
     branches:
-      - master
+      - main
 
 env:
   RUSTFLAGS: "-Dwarnings"
