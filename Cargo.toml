@@ -1,0 +1,28 @@
+[package]
+name = "biobed"
+version = "0.1.0"
+edition = "2024"
+authors = ["Guilhem ZEITOUN <guilhem.zeitoun@cnrs.fr>"]
+description = "Typed parsing, validation, editing and serialization of BED (Browser Extensible Data) files, with a panic-free API."
+license = "MIT"
+repository = "https://github.com/DorianCoding/biobed"
+documentation = "https://docs.rs/biobed"
+readme = "README.md"
+keywords = ["bed", "bioinformatics", "genomics", "parser", "file-format"]
+categories = ["parser-implementations", "science", "data-structures"]
+rust-version = "1.85"
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"
+unused_imports = "deny"
+unused_crate_dependencies = "deny"
+
+[lints.clippy]
+std_instead_of_core = "deny"
+alloc_instead_of_core = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
