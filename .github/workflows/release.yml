@@ -68,15 +68,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ needs.tag.outputs.tag-name }}
+          ref: refs/tags/${{ needs.tag.outputs.tagname }}
           fetch-depth: 0
 
       - name: Create draft release
         uses: taiki-e/create-gh-release-action@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          ref: refs/tags/${{ needs.tag.outputs.tag-name }}
-          title: "Release ${{ needs.tag.outputs.tag-name }}"
+          ref: refs/tags/${{ needs.tag.outputs.tagname }}
+          title: "Release ${{ needs.tag.outputs.tagname }}"
           draft: true
           allow-missing-changelog: true
 
