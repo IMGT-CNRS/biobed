@@ -2,8 +2,8 @@
 
 [![Crates.io](https://img.shields.io/crates/v/biobed)](https://crates.io/crates/biobed)
 [![Docs.rs](https://img.shields.io/docsrs/biobed)](https://docs.rs/biobed)
-[![License](https://img.shields.io/crates/l/biobed)](https://github.com/DorianCoding/biobed/blob/main/LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/DorianCoding/biobed/ci.yml?branch=main)](https://github.com/DorianCoding/biobed/actions)
+[![License](https://img.shields.io/crates/l/biobed)](https://github.com/IMGT-CNRS/biobed/blob/main/LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/IMGT-CNRS/biobed/ci.yml?branch=main)](https://github.com/IMGT-CNRS/biobed/actions)
 
 A Rust library for parsing, validating, editing and serializing [BED (Browser Extensible Data)](https://en.wikipedia.org/wiki/BED_(file_format)) files.
 
