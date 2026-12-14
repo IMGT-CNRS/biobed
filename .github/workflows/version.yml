@@ -5,6 +5,7 @@ name: Version test
 on:
   push:
     branches-ignore:
+      - main
       - master
 
 env:
